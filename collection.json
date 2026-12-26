@@ -1,0 +1,69 @@
+{
+  "version": "1.0.0",
+  "pets": [
+    {
+      "id": "atri-hd",
+      "path": "pets/atri/hd",
+      "art": "3.0",
+      "files": {
+        "pet.json": "41d919563b61f91fac60fd2e6f724b0563a5354cda07f530bcc52373a1596273",
+        "spritesheet.webp": "ea77344a10551dd992bcc633228d1d7306d9712f1e9b3829da679b448aecf565"
+      },
+      "legacy": {
+        "from": "atri-hd",
+        "name": "ATRI · HD",
+        "image": "atri-hd-v3.webp",
+        "manifest_sha256": "d1e58078ce1c990bbebf1933e1a8456e59553ade0a47ce3209f91f7acd44db3b",
+        "webp_sha256": "ea77344a10551dd992bcc633228d1d7306d9712f1e9b3829da679b448aecf565"
+      }
+    },
+    {
+      "id": "atri-pixel",
+      "path": "pets/atri/pixel",
+      "art": "4.0",
+      "files": {
+        "pet.json": "ae501a62675ca4e2345a98a30a97ea8df3061c686c8fe893a4ba00262bffbaa6",
+        "spritesheet.webp": "de5700c1b69ae90e07a59dc65d860846e7aee88b0bcf28e9a92c2db4d028e919"
+      },
+      "legacy": {
+        "from": "atri",
+        "name": "ATRI · Pixel",
+        "image": "atri-v4.webp",
+        "manifest_sha256": "5d1f52e32b21408f484848a95edaf3d3b1f9e593cef025a4824a5a1248e7128f",
+        "webp_sha256": "de5700c1b69ae90e07a59dc65d860846e7aee88b0bcf28e9a92c2db4d028e919"
+      }
+    },
+    {
+      "id": "kurisu-hd",
+      "path": "pets/kurisu/hd",
+      "art": "3.1",
+      "files": {
+        "pet.json": "19952b1a296cffe739774ca0300b1b181dee43b2e166b861053649166426e579",
+        "spritesheet.webp": "25f4c5638cfce58c8b3de00fd6aba1c6658ec775429a575f1c3dc4f4747e5f8e"
+      },
+      "legacy": {
+        "from": "kurisu",
+        "name": "Kurisu · HD",
+        "image": "kurisu-v3-1.webp",
+        "manifest_sha256": "7ad7096a7852a1ad65d509863fe9769445f58a220d49659a3e50c2872b0dd379",
+        "webp_sha256": "25f4c5638cfce58c8b3de00fd6aba1c6658ec775429a575f1c3dc4f4747e5f8e"
+      }
+    },
+    {
+      "id": "kurisu-pixel",
+      "path": "pets/kurisu/pixel",
+      "art": "4.0",
+      "files": {
+        "pet.json": "cd011e00a40378625d5070667e77ef2b21a1437df4dbe0a5fff253024cfa09c7",
+        "spritesheet.webp": "5f954b195c4f8bb00f92f5bb6ff1152e6db3c28e5582879dd2bfd4a0dcd6b01c"
+      },
+      "legacy": {
+        "from": "kurisu-pixel",
+        "name": "Kurisu · Pixel",
+        "image": "kurisu-pixel-v4.webp",
+        "manifest_sha256": "19b057ff729401edd8126df3c8519f9c890776733c7a480cdc902d7e2e55e132",
+        "webp_sha256": "5f954b195c4f8bb00f92f5bb6ff1152e6db3c28e5582879dd2bfd4a0dcd6b01c"
+      }
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Codex Pets · Motion gallery</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--bg:#f7f6f1;--card:#fffefa;--ink:#212620;--soft:#60665c;--edge:#dcdfd4;--accent:#23523e;--accentInk:#fff;--chip:#e8eee3;--tint:#eff1ea;--dot:#3d362e14;--line:#f3f2ec;--btn:#fff}
+:root.dark{color-scheme:dark;--bg:#161b1b;--card:#202727;--ink:#f0f0ea;--soft:#b5beb9;--edge:#394341;--accent:#b3e0bc;--accentInk:#183a2b;--chip:#324637;--tint:#28312f;--dot:#ffffff16;--line:#272f2d;--btn:#202725}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+main{max-width:1192px;padding:26px 36px;margin:auto}
+nav,header,.tools,.transport,.info,.brand,footer,.actions,button,a,.counter,.controls{display:flex;align-items:center}
+nav,header,.tools,footer,.info{justify-content:space-between;gap:12px}
+nav{padding-bottom:22px;border-bottom:1px solid var(--edge)}
+.brand{font-size:20px;letter-spacing:-.6px;font-weight:750;gap:10px}
+.mark{color:var(--accent);width:32px;height:32px}
+.version,.number,.counter,.tag,.edition{font:12px/1.5 ui-monospace,"SFMono-Regular",Consolas,monospace;font-variant-numeric:tabular-nums}
+.version{font-weight:500;color:var(--soft);letter-spacing:0;margin-left:2px}
+a,button{gap:7px;font:inherit;font-weight:550;font-size:14px;line-height:20px;cursor:pointer;justify-content:center;background:none;border:1px solid transparent;border-radius:10px;padding:9px 12px;color:inherit;text-decoration:none;transition:background .14s ease}
+a:hover,button:hover{background:var(--chip);color:var(--accent)}
+:focus-visible{outline:3px solid #d58431;outline-offset:3px}
+svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#all,#toggle{background:var(--accent);color:var(--accentInk);padding:12px 18px}
+#all:hover,#toggle:hover{opacity:.88}
+header{padding:35px 0 26px;flex-wrap:wrap}
+h1{font-size:clamp(30px,3.3vw,43px);font-weight:700;letter-spacing:-1.4px;line-height:1.2;margin:0 0 8px}
+p{margin:0;color:var(--soft)}
+.tools{margin:0 0 16px;flex-wrap:wrap}
+.actions,.transport,.controls{gap:5px;flex-wrap:wrap}
+.actions{gap:3px}
+.actions button{white-space:nowrap;font-size:14px;padding:8px 13px;border-radius:22px;font-weight:500}
+.actions [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+article{background:var(--card);border-radius:18px;border:1px solid var(--edge);overflow:hidden;position:relative}
+.stage{height:clamp(244px,22vw,280px);display:grid;place-items:center;background:radial-gradient(circle,var(--dot) .9px,transparent 1px) center / 15px 15px,linear-gradient(140deg,var(--wash),var(--card));position:relative}
+article:nth-child(4n+1),article:nth-child(4n+2){--wash:#b3dfea54}
+article:nth-child(4n+3),article:nth-child(4n+4){--wash:#edb79555}
+.dark article{--wash:#748c8b22}
+.dark article:nth-child(4n+3),.dark article:nth-child(4n+4){--wash:#bc795925}
+.sprite{position:relative;width:min(100%,192px);aspect-ratio:192 / 208;overflow:hidden;pointer-events:none;isolation:isolate}
+.sprite img{position:absolute;top:0;left:0;width:800%;height:1100%;max-width:none}
+.pixel img{image-rendering:pixelated}
+.edition{position:absolute;right:14px;top:11px;color:var(--soft);font-size:11px}
+.info{border-top:1px solid var(--edge);padding:16px 15px;gap:5px}
+.info div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+h2{margin:0;font-size:19px;letter-spacing:-.4px}
+.tag{color:var(--accent);background:var(--chip);font-weight:650;padding:2px 7px;border-radius:6px}
+.info a,.tool{border-color:var(--edge);padding:9px}
+.tool[aria-pressed=true]{background:var(--chip);color:var(--accent)}
+.tools .controls{margin-left:auto}
+#desk.large #cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.large .stage{height:auto;padding:24px 0}
+.large .sprite{width:min(100%,384px)}
+.transport{background:var(--card);border:1px solid var(--edge);border-radius:16px;margin-top:16px;gap:18px;padding:15px 18px}
+#toggle{width:44px;height:42px;padding:0}
+.counter{white-space:nowrap;font-size:13px;color:var(--soft);gap:6px;padding:0 6px}
+.counter b{color:var(--ink)}
+#slider{accent-color:var(--accent);flex:auto;min-width:60px;cursor:pointer}
+#readout{min-width:118px;font-size:14px}
+footer{padding:22px 0;flex-wrap:wrap;color:var(--soft);font-size:13px}
+footer a{font-size:13px;padding:0;margin-right:4px;text-decoration:underline;text-underline-offset:3px}
+#hint{min-height:22px;font-size:14px;margin-top:12px}
+[hidden]{display:none!important}
+@media(max-width:940px){#cards{grid-template-columns:repeat(2,minmax(0,1fr))}#desk.large #cards{grid-template-columns:minmax(0,1fr)}.stage{height:244px}.tools .controls{margin-left:0}main{padding:22px}.transport{gap:10px}}
+@media(max-width:620px){main{padding:16px 13px}.brand{font-size:18px;gap:7px}.version{display:none}nav{padding-bottom:13px}nav .tool{padding:8px}.mark{width:28px;height:28px}header{padding:24px 0 18px}header p{font-size:14px}#all{padding:9px 13px}.actions button{padding:6px 10px;font-size:13px}.actions{gap:2px}#cards{gap:9px}.stage{height:auto;padding:22px 0 6px}.edition{top:5px;right:9px;font-size:10px}.info{padding:10px 8px}.info div{gap:4px}h2{font-size:15px}.tag{padding:2px 5px;font-size:11px}.info a{padding:7px}.transport{padding:10px;gap:5px}.transport .controls{gap:1px}.counter{font-size:12px}#slider{order:3;flex-basis:100%}#readout{margin-left:auto;min-width:0;font-size:13px}.tools{gap:8px;margin-bottom:9px}footer{padding:16px 0}.large .sprite{width:min(100%,384px)}}
+@media(min-width:941px) and (max-height:800px){
+main{padding-top:16px;padding-bottom:12px}nav{padding-bottom:14px}header{padding:21px 0}
+h1{font-size:35px;margin-bottom:4px}.stage{height:clamp(224px,34vh,270px)}
+.tools{margin-bottom:12px}.info{padding:12px 14px}.transport{margin-top:12px;padding:10px 14px}
+#hint{margin-top:8px}footer{padding:12px 0}
+}
+@media(max-width:620px){
+nav{padding-bottom:10px}header{display:grid;grid-template-columns:1fr auto;gap:8px 4px;padding:18px 0 13px}
+header div{display:contents}h1{margin:0;font-size:26px;letter-spacing:-.8px}
+header p{grid-column:1/-1;grid-row:2;font-size:13px}
+#all{font-size:13px;padding:7px 10px}.tools{align-items:center;display:grid;grid-template-columns:minmax(0,1fr) auto}
+.actions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+.actions button{padding:6px 0;font-size:12px}.tools .tool{padding:7px;min-height:40px;font-size:0;gap:0}
+.stage{padding:14px 0 3px}.edition{font-size:9px}.info{padding:7px 8px}.transport{padding:8px 10px;margin-top:10px}
+#hint{font-size:13px;margin-top:8px}
+}
+@media(max-width:420px){:lang(en) .actions{display:flex}:lang(en) .actions button{padding:4px 8px}}
+@media(max-width:360px){.info{padding:6px}.info div{align-content:center}.info a{padding:5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="desk">
+<nav>
+<div class="brand"><svg viewBox="0 0 32 32" class="mark" aria-hidden="true"><path fill="currentColor" stroke="none" d="M3 4h6v3h3v3h8V7h3V4h6v21h-4v3H7v-3H3z"/><path stroke="var(--bg)" stroke-width="3" stroke-linecap="square" d="M10 15v3m12-3v3"/><path stroke="var(--bg)" d="M14 22h4"/></svg>Codex Pets <span class="version" id="version"></span></div>
+<div class="controls"><button id="lang" class="tool"></button><button id="theme" class="tool"></button></div>
+</nav>
+<header><div><h1 id="heading"></h1><p id="subtitle"></p></div><a id="all"></a></header>
+<section class="tools"><div id="actions" class="actions" role="group"></div><div class="controls"><button id="zoom" class="tool"></button></div></section>
+<section id="cards"></section>
+<section class="transport">
+<div class="controls"><button id="toggle"></button><button id="prev"></button><button id="next"></button></div>
+<span class="counter"><b id="frame"></b> / <span id="total"></span></span><input type="range" min="1" id="slider" value="1"><strong id="readout"></strong>
+</section>
+<p id="hint"></p>
+<footer><span id="credit"></span><a href="https://github.com/EricZheng1024/codex-pets" target="_blank" rel="noopener">GitHub ↗</a></footer>
+<noscript>Enable JavaScript to play these local sprites. 请启用 JavaScript 查看本地动画。</noscript>
+</main>
+<script>
+"use strict";
+const catalog={"version":"1.0.0","pets":[{"id":"atri-hd","character":"atri","name":"ATRI","style":"hd","src":"pets/atri/hd/spritesheet.webp","revision":"3.0"},{"id":"atri-pixel","character":"atri","name":"ATRI","style":"pixel","src":"pets/atri/pixel/spritesheet.webp","revision":"4.0"},{"id":"kurisu-hd","character":"kurisu","name":"Kurisu","style":"hd","src":"pets/kurisu/hd/spritesheet.webp","revision":"3.1"},{"id":"kurisu-pixel","character":"kurisu","name":"Kurisu","style":"pixel","src":"pets/kurisu/pixel/spritesheet.webp","revision":"4.0"}]};
+const base="https://github.com/EricZheng1024/codex-pets/releases/download/v"+catalog.version+"/";
+const $=id=>document.getElementById(id);
+let zh=navigator.language.startsWith("zh"), row=0, frame=0, playing=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+let timer, tracking=false, dark=matchMedia("(prefers-color-scheme: dark)").matches, large=false;
+const tx=(en,cn)=>zh?cn:en;
+const icons={play:"M6 4l13 8-13 8Z",pause:"M8 5v14M16 5v14",prev:"M6 5v14M18 5l-9 7 9 7Z",next:"M18 5v14M6 5l9 7-9 7Z",down:"M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5",moon:"M20 15a9 9 0 0 1-11-11A9 9 0 1 0 20 15Z",sun:"M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1",zoom:"M16 10a6 6 0 1 1-12 0 6 6 0 1 1 12 0M15 15l6 6M7 10h6m-3-3v6"};
+function label(el,icon,title,visible=false){
+  el.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[icon]+'"/></svg>';
+  el.title=title;el.setAttribute("aria-label",title);
+  if(visible)el.append(title);
+}
+const times=[[280,110,110,140,140,320],[120,120,120,120,120,120,120,220],[120,120,120,120,120,120,120,220],[140,140,140,280],[140,140,140,140,280],[140,140,140,140,140,140,140,240],[150,150,150,150,150,260],[120,120,120,120,120,220],[150,150,150,150,150,280],Array(16).fill(210)];
+const actions=()=>zh?["待机","向右跑","向左跑","挥手","跳跃","失落","等待","奔跑","思考","环视"]:["Idle","Run right","Run left","Wave","Jump","Sad","Wait","Run","Review","Gaze"];
+const padded=n=>String(n).padStart(2,"0");
+const sprites=catalog.pets.map(p=>{
+  const el=document.createElement("article");
+  el.className=p.style;
+  el.innerHTML='<div class="stage"><span class="edition"></span><div class="sprite"><img alt=""></div></div><div class="info"><div><h2></h2><span class="tag"></span></div><a></a></div>';
+  const img=el.querySelector("img"), link=el.querySelector("a");
+  img.src=p.src; img.draggable=false;
+  img.onerror=()=>{img.alt=tx("Image unavailable","图集加载失败");$("hint").textContent=img.alt;};
+  el.querySelector("h2").textContent=p.name;
+  el.querySelector(".tag").textContent=p.style==="hd"?"HD":"Pixel";
+  el.querySelector(".edition").textContent="v"+p.revision;
+  link.href=base+p.id+".zip";
+  $("cards").append(el);
+  return {img,link,p};
+});
+const tabs=times.map((_,i)=>{
+  const b=document.createElement("button");
+  b.onclick=()=>{row=i;frame=0;tracking=false;draw();schedule();};
+  $("actions").append(b);
+  return b;
+});
+function draw(){
+  const n=times[row].length,x=frame%8,y=row+Math.floor(frame/8);
+  for(const {img} of sprites){
+    img.style.left=(-100*x)+"%";img.style.top=(-100*y)+"%";
+  }
+  tabs.forEach((t,i)=>t.setAttribute("aria-pressed",i===row));
+  $("frame").textContent=padded(frame+1);$("total").textContent=padded(n);
+  $("slider").max=n;$("slider").value=frame+1;
+  $("readout").textContent=row===9?actions()[row]+" · "+(frame*22.5)+"°":actions()[row];
+  $("hint").textContent=row===9?tx("Move over a character to steer every gaze. Pause to inspect a direction.","在任一角色上移动指针，四款会一起跟随。暂停后可以逐个方向检查。"):tx("Space to play or pause. Use ← and → to step through frames.","空格键播放或暂停，← 和 → 逐帧检查。");
+  const text=playing?tx("Pause","暂停"):tx("Play","播放");
+  if($("toggle").title!==text)label($("toggle"),playing?"pause":"play",text);
+}
+function schedule(){
+  clearTimeout(timer);
+  if(playing&&!tracking&&!document.hidden)timer=setTimeout(()=>{frame=(frame+1)%times[row].length;draw();schedule();},times[row][frame]);
+}
+function seek(value){playing=false;tracking=false;frame=(value+times[row].length)%times[row].length;draw();schedule();}
+function toggle(){playing=!playing;tracking=false;draw();schedule();}
+$("toggle").onclick=toggle;
+$("prev").onclick=()=>seek(frame-1);
+$("next").onclick=()=>seek(frame+1);
+$("slider").oninput=e=>seek(+e.target.value-1);
+$("cards").addEventListener("pointermove",e=>{
+  if(!playing||row!==9)return;
+  const stage=e.target.closest(".stage");
+  if(!stage){if(tracking){tracking=false;schedule();}return;}
+  const r=stage.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2;
+  if(Math.hypot(dx,dy)<5)return;
+  tracking=true;clearTimeout(timer);
+  const index=(Math.round(Math.atan2(dx,-dy)*8/Math.PI)+16)%16;
+  if(frame!==index){frame=index;draw();}
+});
+function resume(){if(tracking){tracking=false;schedule();}}
+$("cards").onpointerleave=resume;$("cards").onpointercancel=resume;
+document.addEventListener("visibilitychange",schedule);
+document.addEventListener("keydown",e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==="INPUT")return;
+  if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();seek(frame+(e.key==="ArrowRight"?1:-1));}
+  if(e.code==="Space"&&!e.target.closest("a,button:not(#actions button)")){e.preventDefault();toggle();}
+});
+function ui(){
+  document.documentElement.lang=zh?"zh-CN":"en";
+  document.documentElement.classList.toggle("dark",dark);
+  $("desk").classList.toggle("large",large);
+  $("lang").textContent=zh?"EN":"中文";
+  $("version").textContent="v"+catalog.version;
+  $("heading").textContent=tx("Motion gallery","动作对比");
+  $("subtitle").textContent=tx("Compare HD and pixel art across nine animations and 16 gaze directions.","高清与像素同步播放 · 九组动作 · 16 个环视方向");
+  $("all").href=base+"codex-pets.zip";label($("all"),"down",tx("Download all","下载合集"),true);
+  label($("theme"),dark?"sun":"moon",dark?tx("Light background","浅色背景"):tx("Dark background","深色背景"));
+  label($("zoom"),"zoom",large?tx("Actual size","原尺寸"):tx("Zoom 2×","放大 2×"),true);
+  $("zoom").setAttribute("aria-pressed",large);
+  $("actions").setAttribute("aria-label",tx("Animation","动作"));
+  tabs.forEach((b,i)=>b.textContent=actions()[i]);
+  for(const {link,p} of sprites)label(link,"down",tx("Download ","下载 ")+p.name+" · "+(p.style==="hd"?"HD":"Pixel"));
+  label($("prev"),"prev",tx("Previous frame","上一帧"));label($("next"),"next",tx("Next frame","下一帧"));
+  $("slider").setAttribute("aria-label",tx("Frame","帧"));
+  $("credit").textContent=tx("Unofficial fan project. Downloads open GitHub.","非官方同人项目。下载链接指向 GitHub。");
+  draw();
+}
+$("lang").onclick=()=>{zh=!zh;ui();};
+$("theme").onclick=()=>{dark=!dark;ui();};
+$("zoom").onclick=()=>{large=!large;ui();};
+ui();schedule();
+</script>
+</body>
+</html>

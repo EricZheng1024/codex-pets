@@ -1,8 +1,8 @@
 {
-  "id": "kurisu",
+  "id": "kurisu-hd",
   "displayName": "Kurisu · HD",
-  "description": "A tiny chibi lab-minded Kurisu pet with a cool, skeptical, secretly caring personality.",
-  "spritesheetPath": "kurisu-v3-1.webp",
+  "description": "A quick-witted scientist in a loose tan coat.",
+  "spritesheetPath": "spritesheet.webp",
   "kind": "person",
   "spriteVersionNumber": 2
 }

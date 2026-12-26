@@ -1,11 +1,15 @@
-# Local artwork, references, QA, production scripts and backups
+# Only distribution files belong here.
 /private/
+/archive/
+/characters/
+/references/
 /work/
 /outputs/
 /backups/
-
-# Generated packages
+/.studio/
 /dist/
+/templates/
+/pet-backups/
 *.zip
 
 # Local environment
@@ -14,6 +18,9 @@
 .venv/
 __pycache__/
 *.py[cod]
+*.pem
+*.key
+*.log
 .DS_Store
 Thumbs.db
 ._*

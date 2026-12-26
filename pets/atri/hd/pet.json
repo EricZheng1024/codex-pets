@@ -1,8 +1,8 @@
 {
   "id": "atri-hd",
   "displayName": "ATRI · HD",
-  "description": "A cute chibi Atri-inspired digital companion with pale ash-blonde twin tails, red eyes, blue sailor collar, red necktie, oversized white coat-dress, and tiny bare feet.",
-  "spritesheetPath": "atri-hd-v3.webp",
+  "description": "A cheerful android with flowing twin tails.",
+  "spritesheetPath": "spritesheet.webp",
   "kind": "person",
   "spriteVersionNumber": 2
 }

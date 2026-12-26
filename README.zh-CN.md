@@ -1,45 +1,47 @@
 # Codex Pets
 
-[English](README.md)
+[English](README.md) · [版本记录](CHANGELOG.md) · [素材来源](CREDITS.md)
 
-这里收录了陪你写代码的 Codex 桌宠。每个角色都有高清和像素两种画风，包含九组动作和十六个方向的视线跟随。
+ATRI 和牧濑红莉栖各有高清、像素两种画风。每款都包含九组动作和 16 个环视方向。
 
-| 九组动作 | 视线跟随 |
+**[下载四款合集](https://github.com/EricZheng1024/codex-pets/releases/latest/download/codex-pets.zip)** · [下载离线动作对比页](https://github.com/EricZheng1024/codex-pets/releases/latest/download/codex-pets-gallery.html) · [校验值](https://github.com/EricZheng1024/codex-pets/releases/latest/download/SHA256SUMS.txt)
+
+| 九组动作 | 跟随指针环视 |
 | :---: | :---: |
-| ![亚托莉和红莉栖的高清版、像素版动作对比](previews/atri-kurisu.gif) | ![四款桌宠向十六个方向转动视线](previews/atri-kurisu-gaze.gif) |
+| ![四款桌宠的动作对比](previews/atri-kurisu.gif) | ![四款桌宠同步环视](previews/atri-kurisu-gaze.gif) |
 
-## 选择桌宠
+## 单独下载
 
-点击画风即可查看完整文件。括号里是安装时使用的目录名。
-
-| 角色 | 高清版 | 像素版 |
+| 角色 | 高清 | 像素 |
 | --- | --- | --- |
-| 亚托莉 · ATRI | [高清](pets/atri/hd/)（`atri-hd`） | [像素](pets/atri/pixel/)（`atri`） |
-| 牧濑红莉栖 · Kurisu | [高清](pets/kurisu/hd/)（`kurisu`） | [像素](pets/kurisu/pixel/)（`kurisu-pixel`） |
+| ATRI · 亚托莉 | [atri-hd.zip](https://github.com/EricZheng1024/codex-pets/releases/latest/download/atri-hd.zip) | [atri-pixel.zip](https://github.com/EricZheng1024/codex-pets/releases/latest/download/atri-pixel.zip) |
+| Kurisu · 牧濑红莉栖 | [kurisu-hd.zip](https://github.com/EricZheng1024/codex-pets/releases/latest/download/kurisu-hd.zip) | [kurisu-pixel.zip](https://github.com/EricZheng1024/codex-pets/releases/latest/download/kurisu-pixel.zip) |
 
-## 在本机恢复桌宠
+用浏览器打开下载的 HTML，四款可离线同步播放。选择「环视」并在任一角色上移动鼠标，或暂停后用方向键逐帧对比。克隆仓库后也可以在本地打开 [index.html](index.html)。
 
-1. 在上表选好版本，检查 `~/.codex/pets/` 下是否已有同名目录。如有，请先备份。
-2. 将所选版本的文件夹复制到桌宠目录，并按表中的名称命名。例如，亚托莉高清版对应 `~/.codex/pets/atri-hd/`。
-3. 确认 `pet.json` 和配置引用的 WebP 图集直接放在同一目录下，避免多嵌套一层文件夹。
+## 本地安装
 
-## 开发与打包
+1. 解压上面的安装包。每个文件夹的名字就是桌宠 ID。
+2. 选择想安装的文件夹，放进 `~/.codex/pets/`。如果设置过 `CODEX_HOME`，使用 `$CODEX_HOME/pets/`。遇到同名目录，请先把旧目录备份到 `pets/` 之外。
+3. 确认 `pet.json` 和 `spritesheet.webp` 直接位于对应的 ID 目录下，例如 `~/.codex/pets/atri-hd/pet.json`。重新打开桌宠列表。若仍未刷新，可重启 Codex。
 
-源图、提示词、验收记录和备份放在本机的 `private/` 中。Git 默认忽略这个目录，请另外备份。公开前还要检查暂存内容和仓库历史。
+本地安装不会改动 ChatGPT 账号中的桌宠和当前选择。
 
-在本地 Git 仓库根目录运行以下命令，需要 Git 和 Python 3.9 或更高版本。
+## 从旧版迁移
+
+原来的 `atri` 改为 `atri-pixel`，`kurisu` 改为 `kurisu-hd`。另外两个 ID 不变。新旧目录同时留在 `pets/` 下可能会重复显示。
+
+如果希望自动校验和备份，请在**克隆下来的仓库根目录**使用 Python 3.10 或更新版本运行以下命令。第一条只预览，第二条才实际安装。
 
 ```sh
-python3 scripts/package.py
-python3 scripts/package.py --build
+python3 install.py --migrate
+python3 install.py --migrate --apply
 ```
 
-第一条命令检查暂存区是否有被忽略的文件、本机可见的 Git 历史是否包含仅限本地的目录，并核对当前提交中的桌宠配置和图集。路径检查无法识别文件内容中的敏感信息。
+在命令末尾加上 ID 即可只安装一款。脚本会核对文件校验值，跳过已是最新版的目录。发现被修改的旧版本、无法识别的同名目录或新旧版本并存时会停止。旧目录整体保存在与 `pets/` 同级的 `pet-backups/<时间戳>/` 下。需要回退时，先将新版移出 `pets/`，再把对应的完整备份按原名放回去。
 
-第二条命令还会在 `dist/<提交号>/` 生成各款独立包和一个合集。每款只收录已提交的 `pet.json` 与对应的 WebP 图集，已有构建不会被覆盖。
+要核验下载的合集，请从同一版本下载 [SHA256SUMS.txt](https://github.com/EricZheng1024/codex-pets/releases/latest/download/SHA256SUMS.txt)，用 `shasum -a 256 codex-pets.zip` 计算并比对。
 
-本机安装与 ChatGPT 账号同步需要分别完成。每次更新后，建议再核对账号里的名称和图集。
+## 关于素材
 
-## 素材说明
-
-本项目为非官方同人创作，在社区桌宠的基础上使用 AI 辅助重绘并调整动画。角色权利归各自权利人所有。改编素材的公开再分发许可尚待确认。
+本项目为非官方同人作品，改编素材的再分发许可尚未确认。详见[来源与致谢](CREDITS.md)。
