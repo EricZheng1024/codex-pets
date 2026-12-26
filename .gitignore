@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+._*
+.env
+.env.*
+/work/
+/outputs/
+/backups/
+/dist/
+*.zip

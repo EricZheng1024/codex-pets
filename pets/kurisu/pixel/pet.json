@@ -1,0 +1,8 @@
+{
+  "id": "kurisu-pixel",
+  "displayName": "Kurisu · Pixel",
+  "description": "A tiny chibi lab-minded Kurisu pet with a cool, skeptical, secretly caring personality.",
+  "spritesheetPath": "kurisu-pixel-v4.webp",
+  "kind": "person",
+  "spriteVersionNumber": 2
+}
