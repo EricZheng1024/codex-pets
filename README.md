@@ -15,8 +15,8 @@ Meet ATRI and Kurisu in HD and pixel art. Each companion has nine animations and
   </thead>
   <tbody>
     <tr>
-      <td align="center"><img src="previews/atri-kurisu.gif" width="320" alt="ATRI and Kurisu in HD and Pixel performing all nine animations"></td>
-      <td align="center"><img src="previews/atri-kurisu-gaze.gif" width="320" alt="All four companions following a clockwise circle"></td>
+      <td align="center"><img src="https://raw.githubusercontent.com/EricZheng1024/codex-pets/main/previews/atri-kurisu.gif" width="320" alt="ATRI and Kurisu in HD and Pixel performing all nine animations"></td>
+      <td align="center"><img src="https://raw.githubusercontent.com/EricZheng1024/codex-pets/main/previews/atri-kurisu-gaze.gif" width="320" alt="All four companions following a clockwise circle"></td>
     </tr>
     <tr>
       <td align="center"><a href="https://raw.githubusercontent.com/EricZheng1024/codex-pets/main/previews/atri-kurisu.gif">Open animation GIF</a></td>

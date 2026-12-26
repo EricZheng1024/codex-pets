@@ -15,8 +15,8 @@ ATRI 和牧濑红莉栖各有高清、像素两种画风。每款都包含九组
   </thead>
   <tbody>
     <tr>
-      <td align="center"><img src="previews/atri-kurisu.gif" width="320" alt="亚托莉与红莉栖的高清和像素版同步演示九组动作"></td>
-      <td align="center"><img src="previews/atri-kurisu-gaze.gif" width="320" alt="四款桌宠按顺时针方向环视一圈"></td>
+      <td align="center"><img src="https://raw.githubusercontent.com/EricZheng1024/codex-pets/main/previews/atri-kurisu.gif" width="320" alt="亚托莉与红莉栖的高清和像素版同步演示九组动作"></td>
+      <td align="center"><img src="https://raw.githubusercontent.com/EricZheng1024/codex-pets/main/previews/atri-kurisu-gaze.gif" width="320" alt="四款桌宠按顺时针方向环视一圈"></td>
     </tr>
     <tr>
       <td align="center"><a href="https://raw.githubusercontent.com/EricZheng1024/codex-pets/main/previews/atri-kurisu.gif">单独查看动作 GIF</a></td>
