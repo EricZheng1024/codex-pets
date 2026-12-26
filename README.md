@@ -6,9 +6,26 @@ Meet ATRI and Kurisu in HD and pixel art. Each companion has nine animations and
 
 **[Download all four](https://github.com/EricZheng1024/codex-pets/releases/latest/download/codex-pets.zip)** · [Offline motion gallery](https://github.com/EricZheng1024/codex-pets/releases/latest/download/codex-pets-gallery.html) · [Checksums](https://github.com/EricZheng1024/codex-pets/releases/latest/download/SHA256SUMS.txt)
 
-| Nine animations | Following the pointer |
-| :---: | :---: |
-| ![ATRI and Kurisu, HD and pixel animation loops](previews/atri-kurisu.gif) | ![Four companions looking around in sync](previews/atri-kurisu-gaze.gif) |
+<table>
+  <thead>
+    <tr>
+      <th width="50%">Nine animations</th>
+      <th width="50%">16 gaze directions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><img src="previews/atri-kurisu.gif" width="320" alt="ATRI and Kurisu in HD and Pixel performing all nine animations"></td>
+      <td align="center"><img src="previews/atri-kurisu-gaze.gif" width="320" alt="All four companions following a clockwise circle"></td>
+    </tr>
+    <tr>
+      <td align="center"><a href="https://raw.githubusercontent.com/EricZheng1024/codex-pets/main/previews/atri-kurisu.gif">Open animation GIF</a></td>
+      <td align="center"><a href="https://raw.githubusercontent.com/EricZheng1024/codex-pets/main/previews/atri-kurisu-gaze.gif">Open gaze GIF</a></td>
+    </tr>
+  </tbody>
+</table>
+
+The nine animations play in order — idle, run right, run left, wave, jump, sad, wait, think and review.
 
 ## Pick a companion
 

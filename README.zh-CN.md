@@ -6,9 +6,26 @@ ATRI 和牧濑红莉栖各有高清、像素两种画风。每款都包含九组
 
 **[下载四款合集](https://github.com/EricZheng1024/codex-pets/releases/latest/download/codex-pets.zip)** · [下载离线动作对比页](https://github.com/EricZheng1024/codex-pets/releases/latest/download/codex-pets-gallery.html) · [校验值](https://github.com/EricZheng1024/codex-pets/releases/latest/download/SHA256SUMS.txt)
 
-| 九组动作 | 跟随指针环视 |
-| :---: | :---: |
-| ![四款桌宠的动作对比](previews/atri-kurisu.gif) | ![四款桌宠同步环视](previews/atri-kurisu-gaze.gif) |
+<table>
+  <thead>
+    <tr>
+      <th width="50%">九组动作</th>
+      <th width="50%">16 个环视方向</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><img src="previews/atri-kurisu.gif" width="320" alt="亚托莉与红莉栖的高清和像素版同步演示九组动作"></td>
+      <td align="center"><img src="previews/atri-kurisu-gaze.gif" width="320" alt="四款桌宠按顺时针方向环视一圈"></td>
+    </tr>
+    <tr>
+      <td align="center"><a href="https://raw.githubusercontent.com/EricZheng1024/codex-pets/main/previews/atri-kurisu.gif">单独查看动作 GIF</a></td>
+      <td align="center"><a href="https://raw.githubusercontent.com/EricZheng1024/codex-pets/main/previews/atri-kurisu-gaze.gif">单独查看环视 GIF</a></td>
+    </tr>
+  </tbody>
+</table>
+
+九组动作依次为待机、向右跑、向左跑、挥手、跳跃、失落、等待回应、思考和检查。
 
 ## 单独下载
 
