@@ -23,6 +23,21 @@ Each link opens a complete package. The name in parentheses is its installation 
 2. Copy the package to a folder named after its ID. For example, ATRI HD belongs in `~/.codex/pets/atri-hd/`.
 3. Keep `pet.json` and its referenced WebP file together, directly inside that folder.
 
+## Development and packaging
+
+Keep source artwork, prompts, review notes and backups in `private/`. Git ignores that directory locally. Back it up separately. Review the staged changes and the repository history before publishing.
+
+Run from a Git checkout with Python 3.9 or later and Git installed.
+
+```sh
+python3 scripts/package.py
+python3 scripts/package.py --build
+```
+
+The first command checks the index for ignored files, looks for local-only directories in local Git history and checks the packages in `HEAD`. It checks paths, not file contents for secrets. The second also writes one ZIP per pet and a combined ZIP under `dist/<commit>/`. Each package contains only the committed `pet.json` and its WebP image. The script leaves existing builds untouched.
+
+Local installation and ChatGPT account updates are separate steps. Verify the account copy after each update.
+
 ## Artwork
 
 This unofficial fan project adapts community pets with AI-assisted redraws and animation refinements. Character rights remain with their respective owners. Permission to redistribute the adapted artwork has yet to be confirmed.

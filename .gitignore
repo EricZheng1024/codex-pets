@@ -1,10 +1,19 @@
-.DS_Store
-Thumbs.db
-._*
-.env
-.env.*
+# Local artwork, references, QA, production scripts and backups
+/private/
 /work/
 /outputs/
 /backups/
+
+# Generated packages
 /dist/
 *.zip
+
+# Local environment
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+._*
