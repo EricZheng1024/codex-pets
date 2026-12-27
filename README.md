@@ -2,9 +2,9 @@
 
 [简体中文](README.zh-CN.md) · [Release notes](CHANGELOG.md) · [Credits](CREDITS.md)
 
-Meet ATRI and Kurisu in HD and pixel art. Each companion has nine animations and can look in 16 directions.
+Choose Mini HD, full-body HD or pixel art for ATRI and Kurisu. All six companions have nine animations and 16 gaze directions. Try Mini HD in small windows for a closer view of faces and gestures.
 
-**[Download all four](https://github.com/EricZheng1024/codex-pets/releases/latest/download/codex-pets.zip)** · [Offline motion gallery](https://github.com/EricZheng1024/codex-pets/releases/latest/download/codex-pets-gallery.html) · [Checksums](https://github.com/EricZheng1024/codex-pets/releases/latest/download/SHA256SUMS.txt)
+**[Download all six](https://github.com/EricZheng1024/codex-pets/releases/latest/download/codex-pets.zip)** · [Offline motion gallery](https://github.com/EricZheng1024/codex-pets/releases/latest/download/codex-pets-gallery.html) · [Checksums](https://github.com/EricZheng1024/codex-pets/releases/latest/download/SHA256SUMS.txt)
 
 <table>
   <thead>
@@ -15,8 +15,8 @@ Meet ATRI and Kurisu in HD and pixel art. Each companion has nine animations and
   </thead>
   <tbody>
     <tr>
-      <td align="center"><img src="https://raw.githubusercontent.com/EricZheng1024/codex-pets/main/previews/atri-kurisu.gif" width="320" alt="ATRI and Kurisu in HD and Pixel performing all nine animations"></td>
-      <td align="center"><img src="https://raw.githubusercontent.com/EricZheng1024/codex-pets/main/previews/atri-kurisu-gaze.gif" width="320" alt="All four companions following a clockwise circle"></td>
+      <td align="center"><img src="https://raw.githubusercontent.com/EricZheng1024/codex-pets/main/previews/atri-kurisu.gif" width="320" alt="ATRI and Kurisu in Mini HD, full-body HD and pixel art performing all nine animations"></td>
+      <td align="center"><img src="https://raw.githubusercontent.com/EricZheng1024/codex-pets/main/previews/atri-kurisu-gaze.gif" width="320" alt="All six companions following a clockwise circle"></td>
     </tr>
     <tr>
       <td align="center"><a href="https://raw.githubusercontent.com/EricZheng1024/codex-pets/main/previews/atri-kurisu.gif">Open animation GIF</a></td>
@@ -25,16 +25,16 @@ Meet ATRI and Kurisu in HD and pixel art. Each companion has nine animations and
   </tbody>
 </table>
 
-The nine animations play in order — idle, run right, run left, wave, jump, sad, wait, think and review.
+The loop shows idle, move right, move left, wave, jump, sad, wait, work and review. The full-body companions run when moved. In Mini HD, ATRI leans in for a look and Kurisu folds her arms and glances sideways.
 
 ## Pick a companion
 
-| Character | HD | Pixel art |
-| --- | --- | --- |
-| ATRI · アトリ | [atri-hd.zip](https://github.com/EricZheng1024/codex-pets/releases/latest/download/atri-hd.zip) | [atri-pixel.zip](https://github.com/EricZheng1024/codex-pets/releases/latest/download/atri-pixel.zip) |
-| Kurisu Makise · 牧瀬紅莉栖 | [kurisu-hd.zip](https://github.com/EricZheng1024/codex-pets/releases/latest/download/kurisu-hd.zip) | [kurisu-pixel.zip](https://github.com/EricZheng1024/codex-pets/releases/latest/download/kurisu-pixel.zip) |
+| Character | Mini HD | Full-body HD | Pixel art |
+| --- | --- | --- | --- |
+| ATRI · アトリ | [atri-mini-hd.zip](https://github.com/EricZheng1024/codex-pets/releases/latest/download/atri-mini-hd.zip) | [atri-hd.zip](https://github.com/EricZheng1024/codex-pets/releases/latest/download/atri-hd.zip) | [atri-pixel.zip](https://github.com/EricZheng1024/codex-pets/releases/latest/download/atri-pixel.zip) |
+| Kurisu Makise · 牧瀬紅莉栖 | [kurisu-mini-hd.zip](https://github.com/EricZheng1024/codex-pets/releases/latest/download/kurisu-mini-hd.zip) | [kurisu-hd.zip](https://github.com/EricZheng1024/codex-pets/releases/latest/download/kurisu-hd.zip) | [kurisu-pixel.zip](https://github.com/EricZheng1024/codex-pets/releases/latest/download/kurisu-pixel.zip) |
 
-Save the gallery HTML and open it in a browser to compare all four offline. Choose **Gaze** and move the pointer over a companion. Pause and use the arrow keys to check individual frames. If you cloned this repository, you can also open [index.html](index.html) locally.
+Save the gallery HTML and open it in a browser to compare all six offline. Choose **Gaze** and move the pointer over a companion. Pause and use the arrow keys to check individual frames. If you cloned this repository, you can also open [index.html](index.html) locally.
 
 ## Install locally
 

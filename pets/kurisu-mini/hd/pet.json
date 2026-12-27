@@ -1,0 +1,8 @@
+{
+  "id": "kurisu-mini-hd",
+  "displayName": "Kurisu Mini · HD",
+  "description": "A sharp-eyed scientist peeking over the edge of your window in a loose tan coat.",
+  "spritesheetPath": "spritesheet.webp",
+  "kind": "person",
+  "spriteVersionNumber": 2
+}

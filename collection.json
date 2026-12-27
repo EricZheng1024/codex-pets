@@ -1,6 +1,24 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "pets": [
+    {
+      "id": "atri-mini-hd",
+      "path": "pets/atri-mini/hd",
+      "art": "2.0",
+      "files": {
+        "pet.json": "7ef383288d1bbcfe259d9685035c898a9c20b1340eb9dc94807a9c32a7294ce0",
+        "spritesheet.webp": "47b43e601162d92fe941a69fcb710833b1b99e63d140f4d70c613331d9151550"
+      }
+    },
+    {
+      "id": "kurisu-mini-hd",
+      "path": "pets/kurisu-mini/hd",
+      "art": "2.0",
+      "files": {
+        "pet.json": "a4221689e5e72a1ff37ac5c230a7beb5e2b8d13178039ac6f3a6344dd93810a7",
+        "spritesheet.webp": "dcdec34c33e518c199106e245a079dc0e27a4636dc5accc574b4b182d25f4c7b"
+      }
+    },
     {
       "id": "atri-hd",
       "path": "pets/atri/hd",
@@ -18,22 +36,6 @@
       }
     },
     {
-      "id": "atri-pixel",
-      "path": "pets/atri/pixel",
-      "art": "4.0",
-      "files": {
-        "pet.json": "ae501a62675ca4e2345a98a30a97ea8df3061c686c8fe893a4ba00262bffbaa6",
-        "spritesheet.webp": "de5700c1b69ae90e07a59dc65d860846e7aee88b0bcf28e9a92c2db4d028e919"
-      },
-      "legacy": {
-        "from": "atri",
-        "name": "ATRI · Pixel",
-        "image": "atri-v4.webp",
-        "manifest_sha256": "5d1f52e32b21408f484848a95edaf3d3b1f9e593cef025a4824a5a1248e7128f",
-        "webp_sha256": "de5700c1b69ae90e07a59dc65d860846e7aee88b0bcf28e9a92c2db4d028e919"
-      }
-    },
-    {
       "id": "kurisu-hd",
       "path": "pets/kurisu/hd",
       "art": "3.1",
@@ -47,6 +49,22 @@
         "image": "kurisu-v3-1.webp",
         "manifest_sha256": "7ad7096a7852a1ad65d509863fe9769445f58a220d49659a3e50c2872b0dd379",
         "webp_sha256": "25f4c5638cfce58c8b3de00fd6aba1c6658ec775429a575f1c3dc4f4747e5f8e"
+      }
+    },
+    {
+      "id": "atri-pixel",
+      "path": "pets/atri/pixel",
+      "art": "4.0",
+      "files": {
+        "pet.json": "ae501a62675ca4e2345a98a30a97ea8df3061c686c8fe893a4ba00262bffbaa6",
+        "spritesheet.webp": "de5700c1b69ae90e07a59dc65d860846e7aee88b0bcf28e9a92c2db4d028e919"
+      },
+      "legacy": {
+        "from": "atri",
+        "name": "ATRI · Pixel",
+        "image": "atri-v4.webp",
+        "manifest_sha256": "5d1f52e32b21408f484848a95edaf3d3b1f9e593cef025a4824a5a1248e7128f",
+        "webp_sha256": "de5700c1b69ae90e07a59dc65d860846e7aee88b0bcf28e9a92c2db4d028e919"
       }
     },
     {

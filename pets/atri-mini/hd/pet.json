@@ -1,0 +1,8 @@
+{
+  "id": "atri-mini-hd",
+  "displayName": "ATRI Mini · HD",
+  "description": "A cheerful android with twin tails, peeking over the edge of your window.",
+  "spritesheetPath": "spritesheet.webp",
+  "kind": "person",
+  "spriteVersionNumber": 2
+}

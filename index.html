@@ -32,13 +32,13 @@ p{margin:0;color:var(--soft)}
 .actions{gap:3px}
 .actions button{white-space:nowrap;font-size:14px;padding:8px 13px;border-radius:22px;font-weight:500}
 .actions [aria-pressed=true]{background:var(--ink);color:var(--bg)}
-#cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,auto);grid-auto-flow:column;gap:14px}
 article{background:var(--card);border-radius:18px;border:1px solid var(--edge);overflow:hidden;position:relative}
 .stage{height:clamp(244px,22vw,280px);display:grid;place-items:center;background:radial-gradient(circle,var(--dot) .9px,transparent 1px) center / 15px 15px,linear-gradient(140deg,var(--wash),var(--card));position:relative}
-article:nth-child(4n+1),article:nth-child(4n+2){--wash:#b3dfea54}
-article:nth-child(4n+3),article:nth-child(4n+4){--wash:#edb79555}
+article:nth-child(odd){--wash:#b3dfea54}
+article:nth-child(even){--wash:#edb79555}
 .dark article{--wash:#748c8b22}
-.dark article:nth-child(4n+3),.dark article:nth-child(4n+4){--wash:#bc795925}
+.dark article:nth-child(even){--wash:#bc795925}
 .sprite{position:relative;width:min(100%,192px);aspect-ratio:192 / 208;overflow:hidden;pointer-events:none;isolation:isolate}
 .sprite img{position:absolute;top:0;left:0;width:800%;height:1100%;max-width:none}
 .pixel img{image-rendering:pixelated}
@@ -50,7 +50,7 @@ h2{margin:0;font-size:19px;letter-spacing:-.4px}
 .info a,.tool{border-color:var(--edge);padding:9px}
 .tool[aria-pressed=true]{background:var(--chip);color:var(--accent)}
 .tools .controls{margin-left:auto}
-#desk.large #cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+#desk.large #cards{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row}
 .large .stage{height:auto;padding:24px 0}
 .large .sprite{width:min(100%,384px)}
 .transport{background:var(--card);border:1px solid var(--edge);border-radius:16px;margin-top:16px;gap:18px;padding:15px 18px}
@@ -83,6 +83,13 @@ header p{grid-column:1/-1;grid-row:2;font-size:13px}
 }
 @media(max-width:420px){:lang(en) .actions{display:flex}:lang(en) .actions button{padding:4px 8px}}
 @media(max-width:360px){.info{padding:6px}.info div{align-content:center}.info a{padding:5px}}
+@media(max-width:940px){#cards{grid-auto-flow:row}}
+@media(min-width:941px){
+  #desk:not(.large) .stage{height:clamp(158px,calc(50vh - 214px),228px)}
+  #desk:not(.large) .sprite{width:clamp(132px,calc(46vh - 206px),192px)}
+  #desk:not(.large) .info{padding:8px 14px}
+  #desk:not(.large) .info a{padding:6px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -105,7 +112,7 @@ header p{grid-column:1/-1;grid-row:2;font-size:13px}
 </main>
 <script>
 "use strict";
-const catalog={"version":"1.0.0","pets":[{"id":"atri-hd","character":"atri","name":"ATRI","style":"hd","src":"pets/atri/hd/spritesheet.webp","revision":"3.0"},{"id":"atri-pixel","character":"atri","name":"ATRI","style":"pixel","src":"pets/atri/pixel/spritesheet.webp","revision":"4.0"},{"id":"kurisu-hd","character":"kurisu","name":"Kurisu","style":"hd","src":"pets/kurisu/hd/spritesheet.webp","revision":"3.1"},{"id":"kurisu-pixel","character":"kurisu","name":"Kurisu","style":"pixel","src":"pets/kurisu/pixel/spritesheet.webp","revision":"4.0"}]};
+const catalog={"version":"1.1.0","pets":[{"id":"atri-mini-hd","character":"atri-mini","name":"ATRI Mini","style":"hd","src":"pets/atri-mini/hd/spritesheet.webp","revision":"2.0"},{"id":"kurisu-mini-hd","character":"kurisu-mini","name":"Kurisu Mini","style":"hd","src":"pets/kurisu-mini/hd/spritesheet.webp","revision":"2.0"},{"id":"atri-hd","character":"atri","name":"ATRI","style":"hd","src":"pets/atri/hd/spritesheet.webp","revision":"3.0"},{"id":"kurisu-hd","character":"kurisu","name":"Kurisu","style":"hd","src":"pets/kurisu/hd/spritesheet.webp","revision":"3.1"},{"id":"atri-pixel","character":"atri","name":"ATRI","style":"pixel","src":"pets/atri/pixel/spritesheet.webp","revision":"4.0"},{"id":"kurisu-pixel","character":"kurisu","name":"Kurisu","style":"pixel","src":"pets/kurisu/pixel/spritesheet.webp","revision":"4.0"}]};
 const base="https://github.com/EricZheng1024/codex-pets/releases/download/v"+catalog.version+"/";
 const $=id=>document.getElementById(id);
 let zh=navigator.language.startsWith("zh"), row=0, frame=0, playing=!matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -118,7 +125,7 @@ function label(el,icon,title,visible=false){
   if(visible)el.append(title);
 }
 const times=[[280,110,110,140,140,320],[120,120,120,120,120,120,120,220],[120,120,120,120,120,120,120,220],[140,140,140,280],[140,140,140,140,280],[140,140,140,140,140,140,140,240],[150,150,150,150,150,260],[120,120,120,120,120,220],[150,150,150,150,150,280],Array(16).fill(210)];
-const actions=()=>zh?["待机","向右跑","向左跑","挥手","跳跃","失落","等待","奔跑","思考","环视"]:["Idle","Run right","Run left","Wave","Jump","Sad","Wait","Run","Review","Gaze"];
+const actions=()=>zh?["待机","右移","左移","挥手","跳跃","失落","等待","工作","检查","环视"]:["Idle","Move right","Move left","Wave","Jump","Sad","Wait","Work","Review","Gaze"];
 const padded=n=>String(n).padStart(2,"0");
 const sprites=catalog.pets.map(p=>{
   const el=document.createElement("article");
@@ -149,7 +156,7 @@ function draw(){
   $("frame").textContent=padded(frame+1);$("total").textContent=padded(n);
   $("slider").max=n;$("slider").value=frame+1;
   $("readout").textContent=row===9?actions()[row]+" · "+(frame*22.5)+"°":actions()[row];
-  $("hint").textContent=row===9?tx("Move over a character to steer every gaze. Pause to inspect a direction.","在任一角色上移动指针，四款会一起跟随。暂停后可以逐个方向检查。"):tx("Space to play or pause. Use ← and → to step through frames.","空格键播放或暂停，← 和 → 逐帧检查。");
+  $("hint").textContent=row===9?tx("Move over a character to steer every gaze. Pause to inspect a direction.","在任一角色上移动指针，六款会一起跟随。暂停后可以逐个方向检查。"):tx("Space to play or pause. Use ← and → to step through frames.","空格键播放或暂停，← 和 → 逐帧检查。");
   const text=playing?tx("Pause","暂停"):tx("Play","播放");
   if($("toggle").title!==text)label($("toggle"),playing?"pause":"play",text);
 }
@@ -188,10 +195,10 @@ function ui(){
   $("lang").textContent=zh?"EN":"中文";
   $("version").textContent="v"+catalog.version;
   $("heading").textContent=tx("Motion gallery","动作对比");
-  $("subtitle").textContent=tx("Compare HD and pixel art across nine animations and 16 gaze directions.","高清与像素同步播放 · 九组动作 · 16 个环视方向");
+  $("subtitle").textContent=tx("Compare Mini HD, full-body HD and pixel art across nine animations and 16 gaze directions.","Mini HD、全身高清与像素同步播放 · 九组动作 · 16 个环视方向");
   $("all").href=base+"codex-pets.zip";label($("all"),"down",tx("Download all","下载合集"),true);
   label($("theme"),dark?"sun":"moon",dark?tx("Light background","浅色背景"):tx("Dark background","深色背景"));
-  label($("zoom"),"zoom",large?tx("Actual size","原尺寸"):tx("Zoom 2×","放大 2×"),true);
+  label($("zoom"),"zoom",large?tx("Fit gallery","适应窗口"):tx("Enlarge","放大"),true);
   $("zoom").setAttribute("aria-pressed",large);
   $("actions").setAttribute("aria-label",tx("Animation","动作"));
   tabs.forEach((b,i)=>b.textContent=actions()[i]);

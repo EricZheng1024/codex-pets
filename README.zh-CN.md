@@ -2,9 +2,9 @@
 
 [English](README.md) · [版本记录](CHANGELOG.md) · [素材来源](CREDITS.md)
 
-ATRI 和牧濑红莉栖各有高清、像素两种画风。每款都包含九组动作和 16 个环视方向。
+亚托莉和牧濑红莉栖各有 Mini HD、全身高清和像素三款。每款都包含九组动作和 16 个环视方向。小窗口可以先试试 Mini HD，脸和手势占据了更大的画面。
 
-**[下载四款合集](https://github.com/EricZheng1024/codex-pets/releases/latest/download/codex-pets.zip)** · [下载离线动作对比页](https://github.com/EricZheng1024/codex-pets/releases/latest/download/codex-pets-gallery.html) · [校验值](https://github.com/EricZheng1024/codex-pets/releases/latest/download/SHA256SUMS.txt)
+**[下载六款合集](https://github.com/EricZheng1024/codex-pets/releases/latest/download/codex-pets.zip)** · [下载离线动作对比页](https://github.com/EricZheng1024/codex-pets/releases/latest/download/codex-pets-gallery.html) · [校验值](https://github.com/EricZheng1024/codex-pets/releases/latest/download/SHA256SUMS.txt)
 
 <table>
   <thead>
@@ -15,8 +15,8 @@ ATRI 和牧濑红莉栖各有高清、像素两种画风。每款都包含九组
   </thead>
   <tbody>
     <tr>
-      <td align="center"><img src="https://raw.githubusercontent.com/EricZheng1024/codex-pets/main/previews/atri-kurisu.gif" width="320" alt="亚托莉与红莉栖的高清和像素版同步演示九组动作"></td>
-      <td align="center"><img src="https://raw.githubusercontent.com/EricZheng1024/codex-pets/main/previews/atri-kurisu-gaze.gif" width="320" alt="四款桌宠按顺时针方向环视一圈"></td>
+      <td align="center"><img src="https://raw.githubusercontent.com/EricZheng1024/codex-pets/main/previews/atri-kurisu.gif" width="320" alt="亚托莉与红莉栖的 Mini HD、全身高清和像素版同步演示九组动作"></td>
+      <td align="center"><img src="https://raw.githubusercontent.com/EricZheng1024/codex-pets/main/previews/atri-kurisu-gaze.gif" width="320" alt="六款桌宠按顺时针方向环视一圈"></td>
     </tr>
     <tr>
       <td align="center"><a href="https://raw.githubusercontent.com/EricZheng1024/codex-pets/main/previews/atri-kurisu.gif">单独查看动作 GIF</a></td>
@@ -25,16 +25,16 @@ ATRI 和牧濑红莉栖各有高清、像素两种画风。每款都包含九组
   </tbody>
 </table>
 
-九组动作依次为待机、向右跑、向左跑、挥手、跳跃、失落、等待回应、思考和检查。
+九组动作依次为待机、右移、左移、挥手、跳跃、失落、等待、工作和检查。移动时，全身版会跑起来。Mini HD 里，亚托莉撑着桌沿探头，红莉栖则抱臂侧目。
 
 ## 单独下载
 
-| 角色 | 高清 | 像素 |
-| --- | --- | --- |
-| ATRI · 亚托莉 | [atri-hd.zip](https://github.com/EricZheng1024/codex-pets/releases/latest/download/atri-hd.zip) | [atri-pixel.zip](https://github.com/EricZheng1024/codex-pets/releases/latest/download/atri-pixel.zip) |
-| Kurisu · 牧濑红莉栖 | [kurisu-hd.zip](https://github.com/EricZheng1024/codex-pets/releases/latest/download/kurisu-hd.zip) | [kurisu-pixel.zip](https://github.com/EricZheng1024/codex-pets/releases/latest/download/kurisu-pixel.zip) |
+| 角色 | Mini HD | 全身高清 | 像素 |
+| --- | --- | --- | --- |
+| ATRI · 亚托莉 | [atri-mini-hd.zip](https://github.com/EricZheng1024/codex-pets/releases/latest/download/atri-mini-hd.zip) | [atri-hd.zip](https://github.com/EricZheng1024/codex-pets/releases/latest/download/atri-hd.zip) | [atri-pixel.zip](https://github.com/EricZheng1024/codex-pets/releases/latest/download/atri-pixel.zip) |
+| Kurisu · 牧濑红莉栖 | [kurisu-mini-hd.zip](https://github.com/EricZheng1024/codex-pets/releases/latest/download/kurisu-mini-hd.zip) | [kurisu-hd.zip](https://github.com/EricZheng1024/codex-pets/releases/latest/download/kurisu-hd.zip) | [kurisu-pixel.zip](https://github.com/EricZheng1024/codex-pets/releases/latest/download/kurisu-pixel.zip) |
 
-用浏览器打开下载的 HTML，四款可离线同步播放。选择「环视」并在任一角色上移动鼠标，或暂停后用方向键逐帧对比。克隆仓库后也可以在本地打开 [index.html](index.html)。
+用浏览器打开下载的 HTML，六款可离线同步播放。选择「环视」并在任一角色上移动鼠标，或暂停后用方向键逐帧对比。克隆仓库后也可以在本地打开 [index.html](index.html)。
 
 ## 本地安装
 
